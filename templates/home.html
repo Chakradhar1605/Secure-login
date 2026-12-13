@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>Safer logins, clearly explained</h1>
+<p>A demonstration of how a web application can protect user accounts.</p>
+<ul>
+<li>Strong password rules</li><li>Salted password hashing</li>
+<li>Account lockout after 5 wrong attempts</li><li>Security alerts and activity log</li>
+</ul>
+<p><a class="btn" href="{{ url_for('register') }}">Create account</a></p>
+{% endblock %}

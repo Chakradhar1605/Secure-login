@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecureLogin</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav><a href="{{ url_for('home') }}"><b>SecureLogin</b></a>
+<span>{% if session.user %}<a href="{{ url_for('dashboard') }}">Dashboard</a>
+{% else %}<a href="{{ url_for('login') }}">Log in</a><a href="{{ url_for('register') }}">Register</a>{% endif %}</span></nav>
+<main>
+{% for kind, message in get_flashed_messages(with_categories=true) %}<p class="msg {{ kind }}">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

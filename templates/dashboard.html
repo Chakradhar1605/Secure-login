@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1>Welcome, {{ session.user }}</h1>
+{% if failed %}<p class="msg error">Security alert: {{ failed }} failed or blocked attempt(s) since your previous login.</p>
+{% else %}<p class="msg ok">No suspicious activity since your previous login.</p>{% endif %}
+<h2>Recent activity</h2>
+<table><tr><th>Time</th><th>Event</th><th>IP address</th></tr>
+{% for e in events %}<tr><td>{{ e.created_at }}</td><td>{{ e.event }}</td><td>{{ e.ip }}</td></tr>{% endfor %}
+</table>
+<form method="post" action="{{ url_for('logout') }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}"><button>Log out</button></form>
+{% endblock %}
